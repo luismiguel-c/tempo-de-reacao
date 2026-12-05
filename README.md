@@ -13,6 +13,10 @@ Você reage mais rápido a uma mudança de cor ou a um bipe? Na disciplina de Co
 
 ## Aplicação na escola
 
+![Notebook sobre uma carteira escolar exibindo o painel do experimento, com uma tabela e um histograma dos tempos de reação.](painel-na-escola.jpg)
+
+*Painel de resultados do experimento durante a atividade de Computadores e Sociedade na escola.*
+
 O arquivo consolidado de uma coleta reúne 11 participantes. Cada estudante fez três tentativas visuais e três sonoras, totalizando 33 registros por estímulo. Nos testes visuais dessa coleta, a mediana foi de 267 ms e a média foi de 388,6 ms. Uma tentativa chegou a 3.393 ms, o que ajuda a explicar por que a média ficou acima da mediana.
 
 ## Equipe
