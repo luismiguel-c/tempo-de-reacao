@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tempo de reação: experimento</title>
+<style>
+:root{--bg:#eef2f6;--card:#fff;--tx:#14212e;--mut:#566475;--bd:#cfd8e2;--pri:#1f4e79;--vis:#1f4e79;--son:#d9822b;--wait:#b83b2e;--go:#188a52;--early:#9a6a12;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e151c;--card:#17212b;--tx:#e6ecf2;--mut:#98a7b7;--bd:#2b3a49;--pri:#4f8fc9;--vis:#5b9bd5;--son:#e8963a;--wait:#e0675a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e151c;--card:#17212b;--tx:#e6ecf2;--mut:#98a7b7;--bd:#2b3a49;--pri:#4f8fc9;--vis:#5b9bd5;--son:#e8963a;--wait:#e0675a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:1.05rem;margin:0 0 10px}
+h3{font-size:.95rem;margin:18px 0 6px}
+.sub{color:var(--mut);margin:0 0 16px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--mut)}
+.row label{flex:1 1 200px}
+input,select,button,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 10px}
+button{cursor:pointer;background:var(--card)}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+button.dng{border-color:var(--wait);color:var(--wait)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.panel:focus-visible{outline:3px solid var(--son);outline-offset:2px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.panel{min-height:220px;border-radius:14px;background:var(--pri);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.panel.wait{background:#b83b2e}.panel.go{background:#188a52}.panel.early{background:#9a6a12}
+#pt{font-size:2rem;font-weight:700;line-height:1.15}
+#ps{margin-top:6px;opacity:.92;max-width:40ch}
+.hint{color:var(--mut);font-size:.88rem;margin:10px 0 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.k{border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:.85rem;color:var(--mut)}
+.k b{display:block;font-size:1.5rem;color:var(--tx);line-height:1.2}
+.hist{display:flex;align-items:flex-end;gap:6px;height:120px;margin:10px 0 4px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:100px;width:100%;justify-content:center}
+.b{width:42%;border-radius:3px 3px 0 0}
+.b.v{background:var(--vis)}.b.s{background:var(--son)}
+.lb{font-size:.7rem;color:var(--mut)}
+.leg{display:flex;gap:14px;font-size:.85rem;color:var(--mut)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+textarea{width:100%;min-height:80px;font:.8rem/1.4 ui-monospace,Menlo,Consolas,monospace;padding:8px}
+@media print{.noprint{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="noprint">
+    <h1>Tempo de reação</h1>
+    <p class="sub">Experimento educativo da UFSM Frederico Westphalen. Os dados são anônimos e não servem para diagnóstico nem classificação.</p>
+  </header>
+
+  <section class="card noprint">
+    <h2>Experimento</h2>
+    <label>Turma ou grupo (opcional)<input id="nome" maxlength="60" placeholder="Ex.: 1º ano A"></label>
+    <p id="st" class="hint"></p>
+    <div class="acts">
+      <button id="bi" class="pri">Iniciar experimento</button>
+      <button id="bf" class="dng" hidden>Encerrar experimento</button>
+    </div>
+  </section>
+
+  <div id="run" class="noprint" hidden>
+    <section class="card">
+      <h2>Participante</h2>
+      <div class="row">
+        <label>Código anônimo<input id="cod" maxlength="6" placeholder="Ex.: A07" autocomplete="off"></label>
+        <label>Equipamento<select id="equip"></select></label>
+        <label>Condição<select id="cond"></select></label>
+      </div>
+      <h2 style="margin-top:16px">Antes de começar</h2>
+      <div class="row" id="qs"></div>
+      <p class="hint">Responder é voluntário. Você pode escolher “Prefiro não responder” em qualquer pergunta.</p>
+    </section>
+    <section class="card">
+      <h2>Teste</h2>
+      <div class="tabs" role="group" aria-label="Tipo de estímulo">
+        <button id="tv" aria-pressed="true">Visual (luz)</button>
+        <button id="ts" aria-pressed="false">Sonoro (som)</button>
+      </div>
+      <div id="panel" class="panel" role="button" tabindex="0" aria-live="polite"><div id="pt"></div><div id="ps"></div></div>
+      <p class="hint">Visual: clique quando a tela ficar verde. Sonoro: clique quando ouvir o bipe (ligue o volume). Cada código faz 3 tentativas por estímulo. Ao terminar os dois estímulos, os dados são salvos e o código e as respostas são limpos para o próximo participante. Também vale a barra de espaço.</p>
+    </section>
+  </div>
+
+  <section class="card noprint" id="imc" hidden>
+    <h2>Dados deste aparelho</h2>
+    <textarea id="csv" readonly aria-label="Dados em CSV"></textarea>
+    <div class="acts"><button id="cp">Copiar CSV</button></div>
+    <h2 style="margin-top:16px">Juntar dados de outros aparelhos</h2>
+    <textarea id="imp" placeholder="Cole aqui o CSV de outro aparelho" aria-label="CSV para importar"></textarea>
+    <div class="acts"><button id="bim">Importar</button></div>
+    <p id="impmsg" class="hint">Cada aparelho gera o seu CSV. Cole um por vez; repetições são ignoradas.</p>
+  </section>
+
+  <section id="end" hidden>
+    <div class="card" id="dash"></div>
+    <div class="acts noprint">
+      <button id="bdh" class="pri" hidden>Baixar dashboard (.html)</button>
+      <button id="bdc" hidden>Baixar dados (.csv)</button>
+      <button id="bp">Imprimir ou salvar em PDF</button>
+      <button id="bn" class="dng">Novo experimento</button>
+    </div>
+    <p id="dmsg" class="hint noprint"></p>
+  </section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let S={on:0,nome:'',ini:0,fim:0},rows=[];
+try{S=JSON.parse(ls('tr2_s'))||S;rows=JSON.parse(ls('tr2_rows'))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('tr2_s',JSON.stringify(S));localStorage.setItem('tr2_rows',JSON.stringify(rows))}catch(e){}};
+const NP='Prefiro não responder';
+const EQ=['Mouse com fio','Mouse sem fio','Touchpad','Toque (celular ou tablet)'],CD=['Sem distração','Com distração (celular ao lado)'];
+const Q=[['so','Dormiu bem esta noite?',['Sim','Mais ou menos','Não']],['di','Como está sua disposição agora?',['Alta','Média','Baixa']],['pc','Com que frequência usa computador?',['Todo dia','Às vezes','Quase nunca']],['jg','Joga videogame ou jogos no celular?',['Todo dia','Às vezes','Quase nunca']]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fillSel(s,o){o.forEach(v=>s.add(new Option(v)))}
+fillSel($('equip'),EQ);fillSel($('cond'),CD);
+Q.forEach(([k,l,o])=>{const lb=document.createElement('label');lb.append(l);const s=document.createElement('select');s.id='q_'+k;fillSel(s,[NP,...o]);lb.appendChild(s);$('qs').appendChild(lb)});
+
+/* teste */
+let mode='visual',state='idle',timer=null,t0=0,ac=null,lock=0,pend=false;
+const cod=()=>$('cod').value.toUpperCase().replace(/[^A-Z0-9-]/g,'');
+const cnt=()=>rows.filter(r=>r.c===cod()&&r.e===mode).length;
+const lab=m=>m==='visual'?'visual':'sonoro';
+function setP(c,t,s){$('panel').className='panel '+c;$('pt').textContent=t;$('ps').textContent=s||''}
+function idle(){
+  if(!cod()){setP('','Digite seu código','Use o código que a equipe entregou, sem nome.');return}
+  const n=cnt();
+  if(n>=3)setP('','Teste '+lab(mode)+' concluído','Troque o estímulo ou chame o próximo colega.');
+  else setP('','Toque para começar','Tentativa '+(n+1)+' de 3 ('+lab(mode)+')');
+}
+function start(){
+  if(!cod()||cnt()>=3){idle();return}
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}
+  state='waiting';
+  setP('wait','Aguarde…',mode==='visual'?'Espere a tela ficar verde.':'Espere o bipe. Não clique antes.');
+  timer=setTimeout(go,1500+Math.random()*3000);
+}
+function go(){
+  state='go';
+  if(mode==='visual'){setP('go','CLIQUE!','');t0=performance.now()}
+  else{
+    try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.25);t0=performance.now()}
+    catch(e){state='idle';setP('early','Sem áudio','Este navegador não liberou o som.')}
+  }
+}
+function press(){
+  if(!S.on)return;
+  const now=performance.now();if(now<lock)return;
+  if(state==='idle'){if(pend){novo();return}start();return}
+  if(state==='waiting'){clearTimeout(timer);state='idle';lock=now+500;setP('early','Cedo demais!','Espere o sinal. Toque para tentar de novo.');return}
+  if(state==='go'){
+    const ms=Math.round(now-t0);state='idle';lock=now+500;
+    rows.push({c:cod(),e:mode,t:cnt()+1,ms:ms,eq:$('equip').value,cd:$('cond').value,so:$('q_so').value,di:$('q_di').value,pc:$('q_pc').value,jg:$('q_jg').value});
+    save();render();
+    const n=cnt();
+    const fim=['visual','sonoro'].every(m=>rows.filter(r=>r.c===cod()&&r.e===m).length>=3);
+    if(fim){pend=true;setP('',ms+' ms',(ms<100?'Abaixo de 100 ms (não conta). ':'')+'Participante concluído! Dados salvos. Toque para liberar o próximo.');return}
+    setP('',ms+' ms',ms<100?'Abaixo de 100 ms: provável chute, não conta nas estatísticas.':(n>=3?'Estímulo concluído.':'Toque para a próxima tentativa.'));
+  }
+}
+function setMode(m){clearTimeout(timer);state='idle';mode=m;$('tv').setAttribute('aria-pressed',m==='visual');$('ts').setAttribute('aria-pressed',m==='sonoro');idle()}
+function novo(){pend=false;$('cod').value='';Q.forEach(([k])=>{$('q_'+k).selectedIndex=0});setMode('visual');$('cod').focus()}
+$('tv').onclick=()=>setMode('visual');$('ts').onclick=()=>setMode('sonoro');
+$('cod').addEventListener('input',()=>{pend=false;if(state==='idle')idle()});
+const p=$('panel');
+p.addEventListener('pointerdown',e=>{e.preventDefault();press()});
+p.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&&!e.repeat){e.preventDefault();press()}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&document.activeElement===document.body){e.preventDefault();press()}});
+
+/* estatística e dashboard */
+const med=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:Math.round((s[m-1]+s[m])/2)};
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
+const val=(a,e)=>a.filter(r=>r.e===e&&r.ms>=100).map(r=>r.ms);
+const F=v=>v==null?'-':v+' ms';
+const mm=(a,f)=>a.length?f(...a):null;
+function gtab(a,title,k,order){
+  const gs=order.filter(g=>a.some(r=>r[k]===g));if(!gs.length)return'';
+  return '<h3>'+title+'</h3><div class="scroll"><table><tr><th>Grupo</th><th>Participantes</th><th>Mediana visual</th><th>Mediana sonoro</th></tr>'+gs.map(g=>{const x=a.filter(r=>r[k]===g),n=new Set(x.map(r=>r.c)).size;return '<tr><td>'+esc(g)+'</td><td>'+n+(n<5?' *':'')+'</td><td>'+F(med(val(x,'visual')))+'</td><td>'+F(med(val(x,'sonoro')))+'</td></tr>'}).join('')+'</table></div>';
+}
+function dash(a,s){
+  const V=val(a,'visual'),So=val(a,'sonoro'),np=new Set(a.map(r=>r.c)).size,early=a.filter(r=>r.ms<100).length;
+  const d=s.ini?new Date(s.ini).toLocaleDateString('pt-BR'):'',mn=s.ini?Math.max(1,Math.round(((s.fim||Date.now())-s.ini)/60000)):0;
+  const st=(n,x)=>'<tr><td>'+n+'</td><td>'+x.length+'</td><td>'+F(mm(x,Math.min))+'</td><td>'+F(med(x))+'</td><td>'+F(avg(x))+'</td><td>'+F(mm(x,Math.max))+'</td></tr>';
+  const ed=[];for(let e=100;e<600;e+=50)ed.push(e);
+  const bin=x=>ed.map((e,i)=>x.filter(v=>v>=e&&(i===ed.length-1||v<ed[i+1])).length);
+  const bv=bin(V),bs=bin(So),mx=Math.max(1,...bv,...bs);
+  const hist=ed.map((e,i)=>'<div class="col"><div class="bars"><div class="b v" style="height:'+bv[i]/mx*100+'%" title="'+bv[i]+'"></div><div class="b s" style="height:'+bs[i]/mx*100+'%" title="'+bs[i]+'"></div></div><div class="lb">'+e+(i===ed.length-1?'+':'')+'</div></div>').join('');
+  const tt=[1,2,3].map(t=>'<tr><td>Tentativa '+t+'</td><td>'+F(med(val(a.filter(r=>r.t===t),'visual')))+'</td><td>'+F(med(val(a.filter(r=>r.t===t),'sonoro')))+'</td></tr>').join('');
+  const mv=med(V),ms=med(So);
+  const concl=(mv!=null&&ms!=null)?'A mediana visual foi de '+mv+' ms e a sonora de '+ms+' ms (diferença de '+Math.abs(mv-ms)+' ms). Com poucas medições e equipamentos diferentes, interprete com cautela.':'Ainda não há dados dos dois estímulos para comparar.';
+  return '<h2>'+esc(s.nome||'Experimento de tempo de reação')+'</h2><p class="sub">'+d+' · duração de '+mn+' min · dados anônimos e autorrelatados · uso educativo, sem diagnóstico nem classificação.</p>'
+  +'<div class="kpis"><div class="k"><b>'+np+'</b>participantes</div><div class="k"><b>'+a.length+'</b>medições</div><div class="k"><b>'+F(mv)+'</b>mediana visual</div><div class="k"><b>'+F(ms)+'</b>mediana sonora</div><div class="k"><b>'+early+'</b>antecipações (&lt;100 ms)</div></div>'
+  +'<p>'+concl+'</p>'
+  +'<h3>Estatísticas por estímulo</h3><div class="scroll"><table><tr><th>Estímulo</th><th>Medições válidas</th><th>Mínimo</th><th>Mediana</th><th>Média</th><th>Máximo</th></tr>'+st('Visual',V)+st('Sonoro',So)+'</table></div>'
+  +'<h3>Distribuição dos tempos (ms)</h3><div class="hist">'+hist+'</div><div class="leg"><span><i class="dot" style="background:var(--vis)"></i>Visual</span><span><i class="dot" style="background:var(--son)"></i>Sonoro</span></div>'
+  +'<h3>Efeito da repetição</h3><div class="scroll"><table><tr><th>Tentativa</th><th>Mediana visual</th><th>Mediana sonoro</th></tr>'+tt+'</table></div><p class="hint">Se os tempos mudam de uma tentativa para a outra, pode ser prática com a ferramenta, e não só reação.</p>'
+  +gtab(a,'Por condição','cd',CD.concat(NP))+Q.map(([k,l,o])=>gtab(a,l.replace('?',''),k,o.concat(NP))).join('')+gtab(a,'Por equipamento','eq',EQ.concat(NP))
+  +'<p class="hint">* Menos de 5 participantes no grupo: não tire conclusões. Medições abaixo de 100 ms foram excluídas das estatísticas. Os grupos são só para observar variações, nunca para comparar alunos.</p>';
+}
+
+/* CSV */
+const H=['codigo','estimulo','tentativa','tempo_ms','equipamento','condicao','sono','disposicao','computador','jogos'],K=['c','e','t','ms','eq','cd','so','di','pc','jg'];
+const toCSV=()=>[H.join(',')].concat(rows.map(r=>K.map(k=>typeof r[k]==='number'?r[k]:'"'+r[k]+'"').join(','))).join('\n');
+const ok=(v,a,d)=>a.includes(v)?v:d;
+$('bim').onclick=()=>{
+  const seen=new Set(rows.map(r=>[r.c,r.e,r.t,r.ms].join('|')));let add=0;
+  $('imp').value.split(/\r?\n/).forEach(l=>{
+    const q=l.split(',').map(x=>x.replace(/^\s*"?|"?\s*$/g,''));if(q.length<10||q[0]==='codigo')return;
+    const r={c:q[0].toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,6),e:q[1],t:+q[2],ms:+q[3]};
+    if(!r.c||!['visual','sonoro'].includes(r.e)||!(r.ms>0&&r.ms<10000)||!(r.t>=1&&r.t<=3))return;
+    r.eq=ok(q[4],EQ,NP);r.cd=ok(q[5],CD,NP);Q.forEach(([k,,o],i)=>{r[k]=ok(q[6+i],[NP,...o],NP)});
+    const key=[r.c,r.e,r.t,r.ms].join('|');if(seen.has(key))return;seen.add(key);rows.push(r);add++});
+  $('imp').value='';$('impmsg').textContent=add+' registros importados.';save();render();
+};
+$('cp').onclick=()=>{const t=$('csv');t.select();let o=false;try{o=document.execCommand('copy')}catch(e){}
+  if(!o&&navigator.clipboard)navigator.clipboard.writeText(t.value).catch(()=>{});
+  $('cp').textContent='CSV selecionado';setTimeout(()=>$('cp').textContent='Copiar CSV',1500)};
+
+/* ciclo do experimento */
+const hh=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+function render(){
+  const run=!!S.on,end=!S.on&&!!S.ini,np=new Set(rows.map(r=>r.c)).size;
+  $('run').hidden=!run;$('imc').hidden=!(run||end);$('end').hidden=!end;
+  $('bi').hidden=!!S.ini;$('bf').hidden=!run;$('nome').disabled=!!S.ini;
+  if(S.ini)$('nome').value=S.nome;
+  $('st').textContent=!S.ini?'Nenhum experimento em andamento.':run?'Em andamento desde '+hh(S.ini)+' · '+np+' participantes · '+rows.length+' medições':'Encerrado às '+hh(S.fim)+'.';
+  $('csv').value=toCSV();
+  if(end)$('dash').innerHTML=dash(rows,S);
+}
+function two(btn,label,fn){let t=null;const txt=btn.textContent;btn.onclick=()=>{if(t){clearTimeout(t);t=null;btn.textContent=txt;fn();return}btn.textContent=label;t=setTimeout(()=>{t=null;btn.textContent=txt},3000)}}
+$('bi').onclick=()=>{S={on:1,nome:$('nome').value.trim().slice(0,60),ini:Date.now(),fim:0};rows=[];save();render();idle()};
+two($('bf'),'Confirmar encerramento?',()=>{clearTimeout(timer);state='idle';S.on=0;S.fim=Date.now();save();render();$('end').scrollIntoView()});
+two($('bn'),'Apagar tudo e recomeçar?',()=>{rows=[];S={on:0,nome:'',ini:0,fim:0};$('nome').value='';save();render();window.scrollTo(0,0)});
+$('bp').onclick=()=>{try{window.print()}catch(e){$('dmsg').textContent='Use Ctrl+P no navegador.'}};
+
+/* downloads (quando disponível) */
+let dl=null;
+(async()=>{try{if(window.claude)dl=await window.claude.use('downloads')}catch(e){}$('bdh').hidden=!dl;$('bdc').hidden=!dl})();
+const doc=()=>'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dashboard: tempo de reação</title><style>'+document.querySelector('style').textContent+'</style></head><body><div class="wrap"><div class="card">'+dash(rows,S)+'</div></div></body></html>';
+const sv=(f,d)=>dl.save({filename:f,data:d}).then(()=>{$('dmsg').textContent='Arquivo enviado para salvar.'}).catch(e=>{$('dmsg').textContent=e&&e.code==='declined'?'Download cancelado.':'Não foi possível salvar aqui. Use Imprimir ou copie o CSV.'});
+$('bdh').onclick=()=>sv('dashboard-tempo-de-reacao.html',doc());
+$('bdc').onclick=()=>sv('dados-tempo-de-reacao.csv',toCSV());
+
+render();idle();
+</script>
+</body>
+</html>
