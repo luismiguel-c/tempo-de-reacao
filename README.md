@@ -6,16 +6,16 @@ Você reage mais rápido a uma mudança de cor ou a um bipe? Na disciplina de Co
 
 ## O que produzimos
 
-- **Aplicação web.** Criamos dois testes em HTML, CSS e JavaScript. Após uma espera aleatória, a tela muda de cor ou o navegador emite um bipe. O sistema mede em milissegundos o intervalo até a resposta por mouse, toque ou teclado.
-- **Coleta em sala de aula.** Organizamos a participação por códigos e registramos informações sobre o equipamento e a condição do teste. O CSV permite reunir em uma tabela os registros de vários aparelhos.
-- **Painel de resultados.** A aplicação calcula médias e medianas, mostra a distribuição dos tempos em um histograma e permite observar como os resultados variam entre tentativas.
-- **Apresentação da experiência.** Organizamos os resultados das aplicações antes e depois de uma atividade prática de atenção. Apresentamos ao professor o método, os resultados do grupo e o efeito de tempos extremos sobre a média.
+**Aplicação web.** Criamos dois testes em HTML, CSS e JavaScript. Após uma espera aleatória, a tela muda de cor ou o navegador emite um bipe. O sistema mede em milissegundos o intervalo até a resposta por mouse, toque ou teclado.
+**Coleta em sala de aula.** Organizamos a participação por códigos e registramos informações sobre o equipamento e a condição do teste. O CSV permite reunir em uma tabela os registros de vários aparelhos.
+**Painel de resultados.** A aplicação calcula médias e medianas, mostra a distribuição dos tempos em um histograma e permite observar como os resultados variam entre tentativas.
+**Apresentação da experiência.** Organizamos os resultados das aplicações antes e depois de uma atividade prática de atenção. Apresentamos ao professor o método, os resultados do grupo e o efeito de tempos extremos sobre a média.
 
 ## Aplicação na escola
 
 ![Notebook sobre uma carteira escolar exibindo o painel do experimento, com uma tabela e um histograma dos tempos de reação.](painel-na-escola.jpg)
 
-*Painel de resultados do experimento durante a atividade de Computadores e Sociedade na escola.*
+*Painel de resultados do experimento durante a atividade na escola.*
 
 O arquivo consolidado de uma coleta reúne 11 participantes. Cada estudante fez três tentativas visuais e três sonoras, totalizando 33 registros por estímulo. Nos testes visuais dessa coleta, a mediana foi de 267 ms e a média foi de 388,6 ms. Uma tentativa chegou a 3.393 ms, o que ajuda a explicar por que a média ficou acima da mediana.
 
