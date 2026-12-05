@@ -1,6 +1,6 @@
 # Tempo de reação e tecnologia
 
-Você reage mais rápido a uma mudança de cor ou a um bipe? Na disciplina de **Computadores e Sociedade** da UFSM em Frederico Westphalen, nossa equipe desenvolveu uma aplicação web e levou essa pergunta a uma escola como parte de um projeto de extensão. Os estudantes realizaram os testes e a equipe usou os tempos registrados para discutir atenção, variabilidade e interpretação de dados.
+Você reage mais rápido a uma mudança de cor ou a um bipe? Na disciplina de Computadores e Sociedade, nossa equipe desenvolveu uma aplicação web e levou essa pergunta a uma escola como parte de um projeto de extensão. Os estudantes realizaram os testes e a equipe usou os tempos registrados para discutir atenção, variabilidade e interpretação de dados.
 
 ![Experimento com 11 participantes, dois estímulos e três tentativas por estímulo. A coleta reuniu 66 medições.](infografico.png)
 
