@@ -1,6 +1,6 @@
 # Tempo de reação e tecnologia
 
-Você reage mais rápido a uma mudança de cor ou a um bipe? Nossa equipe desenvolveu uma aplicação web e levou essa pergunta a uma escola em um projeto de extensão da UFSM em Frederico Westphalen. Os estudantes realizaram os testes e a equipe usou os tempos registrados para discutir atenção, variabilidade e interpretação de dados.
+Você reage mais rápido a uma mudança de cor ou a um bipe? Na disciplina de **Computadores e Sociedade** da UFSM em Frederico Westphalen, nossa equipe desenvolveu uma aplicação web e levou essa pergunta a uma escola como parte de um projeto de extensão. Os estudantes realizaram os testes e a equipe usou os tempos registrados para discutir atenção, variabilidade e interpretação de dados.
 
 ![Experimento com 11 participantes, dois estímulos e três tentativas por estímulo. A coleta reuniu 66 medições.](infografico.png)
 
@@ -17,7 +17,7 @@ O arquivo consolidado de uma coleta reúne 11 participantes. Cada estudante fez 
 
 ## Equipe
 
-Eduardo Müller Candaten, Juan Bertoldo, Vitor Marmentini, Luis Miguel e Anderson Provedello.
+Eduardo Müller Candaten, Juan Bertoldo, Vitor Marmentini, [Luis Miguel](https://github.com/luismiguel-c) e Anderson Provedello.
 
 ## Como experimentar
 
